@@ -1,0 +1,25 @@
+# DOCUMENTACIÓN DEL ARCHIVO: frontend/INSTRUCCIONES.txt
+#
+# Descripción:
+# Archivo del Proyecto Garita.
+#
+# Este archivo fue comentado para facilitar la presentación y comprensión del proyecto.
+
+FRONTEND CORREGIDO - PROYECTO GARITA
+
+Corrección principal:
+- Se agregó index.html en la raíz del frontend.
+- Se agregó vite.config.js.
+Sin index.html, Vite levanta el servidor pero al entrar a http://localhost:5173/ devuelve 404.
+
+Pasos:
+1) Detén pnpm dev con Ctrl + C.
+2) Reemplaza tu carpeta frontend por esta carpeta.
+3) Entra a frontend:
+   cd C:\Developer\python\Proyecto_Garita\frontend
+4) Instala:
+   pnpm install
+5) Levanta:
+   pnpm dev -- --host 0.0.0.0 --port 5173
+6) Abre:
+   http://localhost:5173/

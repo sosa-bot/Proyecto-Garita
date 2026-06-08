@@ -1,0 +1,85 @@
+# DOCUMENTACIÓN DEL ARCHIVO: docker-compose.yml
+#
+# Descripción:
+# Orquestación Docker: PostgreSQL, backend de garita, vecino y administración.
+#
+# Este archivo fue comentado para facilitar la presentación y comprensión del proyecto.
+
+# SERVICES: define los contenedores del sistema: base de datos y backends.
+services:
+# SERVICIO db: configuración de un contenedor específico.
+  db:
+    image: postgres:16-alpine
+    container_name: garita_postgres
+    restart: always
+# SERVICIO environment: configuración de un contenedor específico.
+    environment:
+      POSTGRES_DB: garita_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: Garita2026DJD
+# SERVICIO ports: configuración de un contenedor específico.
+    ports:
+      - "5432:5432"
+# SERVICIO volumes: configuración de un contenedor específico.
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
+
+# SERVICIO backend-garita: configuración de un contenedor específico.
+  backend-garita:
+# SERVICIO build: configuración de un contenedor específico.
+    build:
+      context: .
+      dockerfile: Backend_Garita/Dockerfile
+    container_name: garita-backend-garita
+    restart: always
+# SERVICIO ports: configuración de un contenedor específico.
+    ports:
+      - "8001:8001"
+# SERVICIO env_file: configuración de un contenedor específico.
+    env_file:
+      - .env
+# SERVICIO depends_on: configuración de un contenedor específico.
+    depends_on:
+      - db
+
+# SERVICIO backend-vecino: configuración de un contenedor específico.
+  backend-vecino:
+# SERVICIO build: configuración de un contenedor específico.
+    build:
+      context: .
+      dockerfile: Backend_vecino/Dockerfile
+    container_name: backend_vecino
+    restart: always
+# SERVICIO ports: configuración de un contenedor específico.
+    ports:
+      - "8002:8002"
+# SERVICIO env_file: configuración de un contenedor específico.
+    env_file:
+      - .env
+# SERVICIO depends_on: configuración de un contenedor específico.
+    depends_on:
+      - db
+
+# SERVICIO backend-admin: configuración de un contenedor específico.
+  backend-admin:
+# SERVICIO build: configuración de un contenedor específico.
+    build:
+      context: .
+      dockerfile: Backend_administracion/Dockerfile
+    container_name: garita-backend-admin
+    restart: always
+# SERVICIO ports: configuración de un contenedor específico.
+    ports:
+      - "8003:8003"
+# SERVICIO env_file: configuración de un contenedor específico.
+    env_file:
+      - .env
+# SERVICIO depends_on: configuración de un contenedor específico.
+    depends_on:
+      - db
+
+# VOLUMES: persistencia de datos o montaje de archivos/carpetas.
+volumes:
+# SERVICIO postgres_data: configuración de un contenedor específico.
+  postgres_data:

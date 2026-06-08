@@ -1,0 +1,26 @@
+# DOCUMENTACIÓN DEL ARCHIVO: Backend_administracion/requirements.txt
+#
+# Descripción:
+# Lista de dependencias Python necesarias para este backend.
+#
+# Este archivo fue comentado para facilitar la presentación y comprensión del proyecto.
+
+# FastAPI: framework principal para crear la API REST.
+fastapi
+# Uvicorn: servidor ASGI que ejecuta FastAPI.
+uvicorn
+# SQLAlchemy: ORM para consultar PostgreSQL desde Python.
+sqlalchemy
+# psycopg2: driver de conexión entre Python y PostgreSQL.
+psycopg2-binary
+# python-dotenv: carga variables de entorno desde .env.
+python-dotenv
+# Pydantic: validación de datos de entrada y salida.
+pydantic
+# email-validator: valida formatos de correo electrónico.
+email-validator
+# passlib: hashing y verificación de contraseñas.
+passlib[bcrypt]
+bcrypt==4.0.1
+# python-jose: creación y validación de tokens JWT.
+python-jose
